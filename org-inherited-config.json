@@ -11,8 +11,8 @@
   },
   "helm-values": {
     "enabled": true,
-    "fileMatch": [
-      "(^|/)cluster-.*\\.ya?ml$"
+    "managerFilePatterns": [
+      "/(^|/)cluster-.*\\.ya?ml$/"
     ]
   },
   "postUpdateOptions": ["gomodTidy"],
