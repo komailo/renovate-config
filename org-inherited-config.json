@@ -9,6 +9,12 @@
   "nix": {
     "enabled": true
   },
+  "helm-values": {
+    "enabled": true,
+    "fileMatch": [
+      "(^|/)cluster-.*\\.ya?ml$"
+    ]
+  },
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
@@ -26,11 +32,20 @@
       ]
     },
     {
-      "groupName": "No-op updates",
+      "matchDatasources": ["docker"],
+      "pinDigests": true
+    },
+    {
+      "matchManagers": ["helm-values"],
+      "matchDatasources": ["docker"],
+      "separateMinorPatch": true
+    },
+    {
+      "groupName": "Digest and pin updates",
       "matchUpdateTypes": ["digest", "pin", "pinDigest"],
       "automerge": true,
       "autoApprove": true,
-      "addLabels": ["no-op"]
+      "addLabels": ["digest"]
     },
     {
       "groupName": "Patch update",
