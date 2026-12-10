@@ -25,7 +25,8 @@
       "matchManagers": ["helm-values"],
       "bumpVersions": [
         {
-          "filePatterns": ["{{packageFileDir}}/Chart.{yaml,yml}"],
+          "name": "Bump charts with image updates",
+          "filePatterns": ["/^(?:{{#each upgrades}}{{#if (equals manager \"helm-values\")}}{{#unless (or (includes (lookupArray @root.upgrades \"packageFile\") (replace \"[^/]+$\" \"Chart.yaml\" packageFile)) (includes (lookupArray @root.upgrades \"packageFile\") (replace \"[^/]+$\" \"Chart.yml\" packageFile)))}}{{{replace \"[^A-Za-z0-9/_-]\" \"\\$&\" packageFileDir}}}/Chart\\.ya?ml|{{/unless}}{{/if}}{{/each}})$/"],
           "matchStrings": ["(?:^|\\n)version:\\s+(?<version>[^\\s\\n]+)"],
           "bumpType": "{{#if isMajor}}major{{else if isPatch}}patch{{else}}minor{{/if}}"
         }
