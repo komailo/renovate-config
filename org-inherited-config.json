@@ -16,6 +16,8 @@
     ]
   },
   "postUpdateOptions": ["gomodTidy"],
+  "separateMajorMinor": true,
+  "separateMinorPatch": true,
   "packageRules": [
     {
       "matchManagers": ["helmv3"],
