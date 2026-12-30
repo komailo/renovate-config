@@ -16,6 +16,7 @@
     ]
   },
   "postUpdateOptions": ["gomodTidy"],
+  "lockFileMaintenance": { "enabled": true },
   "packageRules": [
     {
       "matchManagers": ["helmv3"],
