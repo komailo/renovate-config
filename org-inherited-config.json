@@ -6,6 +6,8 @@
     ":reviewer(komailo)"
   ],
   "labels": ["dependencies", "renovate"],
+  "npmrc": "allow-remote=all",
+  "npmrcMerge": true,
   "nix": {
     "enabled": true
   },
